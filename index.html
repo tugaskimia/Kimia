@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skincare & Chemistry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lato:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FAFAFA;
+            --pink: #F8BBD0;
+            --accent: #E57373;
+            --accent-dark: #D32F2F;
+            --teal: #80CBC4;
+            --text: #5D5D5D;
+            --card-bg: #FFFFFF;
+        }
+
+        * { font-family: 'Lato', sans-serif; box-sizing: border-box; margin: 0; padding: 0; }
+        h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
+        body { background-color: var(--bg); color: #555; line-height: 1.6; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 10px; }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 0 1rem; }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(229, 115, 115, 0.08);
+            border: 1px solid rgba(248, 187, 208, 0.3);
+            transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-2px); }
+
+        .btn-pink {
+            background: linear-gradient(135deg, var(--pink), var(--accent));
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: opacity 0.3s;
+        }
+        .btn-pink:hover { opacity: 0.9; }
+
+        .opt-btn {
+            background: white;
+            border: 2px solid #eee;
+            padding: 12px;
+            border-radius: 12px;
+            width: 100%;
+            text-align: left;
+            margin-bottom: 10px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+        .opt-btn:hover { border-color: var(--pink); background: #FFF5F7; }
+        .opt-btn.correct { border-color: #66BB6A; background: #E8F5E9; }
+        .opt-btn.wrong { border-color: #EF5350; background: #FFEBEE; }
+
+        .hidden { display: none; }
+        .text-gradient {
+            background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Accordion Style for Materi */
+        .accordion-header {
+            cursor: pointer;
+            padding: 15px;
+            background: #FFF0F5;
+            border-radius: 12px;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+        .accordion-header:hover { background: #FFE0EB; }
+        .accordion-content {
+            display: none;
+            padding: 15px;
+            border: 1px dashed var(--pink);
+            border-radius: 12px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            background: #fff;
+        }
+        .accordion-content.active { display: block; animation: fadeIn 0.3s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Skin Result Style */
+        .product-card {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 10px;
+            border-left: 4px solid var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header style="background:white; position:sticky; top:0; z-index:99; border-bottom:1px solid #eee;">
+        <div class="container" style="display:flex; justify-content:space-between; align-items:center; padding:1rem 0;">
+            <div style="display:flex; align-items:center; gap:10px;">
+                <div style="width:35px; height:35px; background:var(--pink); border-radius:10px; display:flex; align-items:center; justify-content:center; color:white;">🧪</div>
+                <h3 style="font-size:1.1rem; margin:0;">Skincare Chem</h3>
+            </div>
+            <span style="font-size:0.8rem; color:var(--accent); font-weight:700;">by CARISSA</span>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section style="background: linear-gradient(180deg, #fff 0%, #FFF0F5 100%); padding:3rem 0; text-align:center;">
+        <div class="container">
+            <h1 style="font-size:2.5rem; color:#444;">Rahasia <span class="text-gradient">Kulit Sehat</span></h1>
+            <p style="color:#777; margin-top:0.5rem;">Pahami Kimia di Balik Produk Skincare Favoritmu</p>
+        </div>
+    </section>
+
+    <main class="container" style="padding-top:2rem; padding-bottom:3rem;">
+        
+        <!-- IDENTITAS -->
+        <div class="card" style="text-align:center; background: linear-gradient(135deg, #fff, #FFF0F5);">
+            <p style="font-size:0.8rem; color:#888;">Website dibuat oleh</p>
+            <h2 style="font-size:1.5rem; margin:0.5rem 0; color:#444;">CARISSA BERLINDA RATNADEWANTI</h2>
+            <span style="background:var(--pink); color:white; padding:4px 12px; border-radius:20px; font-size:0.8rem;">Absen 10</span>
+        </div>
+
+        <!-- 1. MATERI KIMIA (EXPANDED) -->
+        <h3 style="border-left:4px solid var(--accent); padding-left:15px; margin:2rem 0 1rem;">Materi Kimia Skincare</h3>
+        
+        <!-- Accordion 1: Face Wash -->
+        <div class="accordion-header" onclick="toggleAccordion(0)">
+            <span>🧴 Face Wash & pH Kulit</span>
+            <span>▼</span>
+        </div>
+        <div class="accordion-content" id="acc-0">
+            <p><strong>Konsep: Asam Basa & Surfaktan</strong></p>
+            <p style="font-size:0.9rem; margin-top:5px;">
+                Kulit memiliki <em>Acid Mantle</em> dengan pH 4.5-5.5. Face wash ideal harus memiliki pH seimbang. 
+                <br><br>
+                <strong> Surfaktan:</strong> Molekul aktif permukaan (misal Sodium Laureth Sulfate) yang punya ujung hidrofilik (suka air) dan hidrofobik (suka minyak). Mereka membantu mengangkat kotoran dengan membentuk misel.
+                <br><br>
+                <strong>⚠️ Catatan:</strong> Sabun batang tradisional (pH 9-10) bisa merusak lapisan pelindung kulit.
+            </p>
+        </div>
+
+        <!-- Accordion 2: Toner -->
+        <div class="accordion-header" onclick="toggleAccordion(1)">
+            <span>💧 Toner & Asam Lemah</span>
+            <span>▼</span>
+        </div>
+        <div class="accordion-content" id="acc-1">
+            <p><strong>Konsep: Asam Lemah & Larutan Penyangga</strong></p>
+            <p style="font-size:0.9rem; margin-top:5px;">
+                Toner mengembalikan pH kulit setelah dicuci. Banyak toner mengandung asam lemah seperti AHA (Asam Glikolat) atau BHA (Asam Salisilat).
+                <br><br>
+                <strong>Kimia di Baliknya:</strong> Asam lemah terionisasi sebagian, sehingga aman untuk eksfoliasi (mengangkat sel kulit mati) tanpa "membakar" kulit seperti asam kuat.
+                <br><br>
+                <strong>Fungsi Buffer:</strong> Beberapa toner mengandung sistem penyangga untuk menjaga pH produk tetap stabil.
+            </p>
+        </div>
+
+        <!-- Accordion 3: Moisturizer -->
+        <div class="accordion-header" onclick="toggleAccordion(2)">
+            <span>🧈 Moisturizer & Emulsi</span>
+            <span>▼</span>
+        </div>
+        <div class="accordion-content" id="acc-2">
+            <p><strong>Konsep: Koloid & Emulsi</strong></p>
+            <p style="font-size:0.9rem; margin-top:5px;">
+                Moisturizer adalah contoh sempurna dari sistem koloid jenis emulsi, yaitu dispersi cairan dalam cairan lain yang tidak saling bercampur (minyak dan air).
+                <br><br>
+                <strong>Emulsifier:</strong> Zat seperti Glyceryl Stearate digunakan untuk menstabilkan campuran ini. Tanpa emulsifier, minyak dan air akan terpisah!
+                <br><br>
+                <strong>Jenis:</strong>
+                <br>• Oil in Water (O/W): Terasa ringan (Lotion).
+                <br>• Water in Oil (W/O): Terasa lebih kental dan kaya (Cream).
+            </p>
+        </div>
+
+        <!-- 2. KALKULATOR pH -->
+        <h3 style="border-left:4px solid var(--accent); padding-left:15px; margin:2rem 0 1rem;">Kalkulator pH</h3>
+        <div class="card">
+            <p style="font-size:0.9rem; color:#666; margin-bottom:1rem;"><strong>Rumus:</strong> pH = -log[H+]. Masukkan konsentrasi ion H+.</p>
+            
+            <input type="number" id="inputH" placeholder="Contoh: 0.00001" step="any" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:10px;">
+            
+            <button class="btn-pink" style="margin-top:1rem;" onclick="hitungPH()">Cek pH Sekarang</button>
+            
+            <div id="outputPH" style="margin-top:1.5rem; text-align:center; display:none;">
+                <div style="font-size:3rem; font-weight:800; color:var(--accent);" id="valPH">-</div>
+                <div style="font-size:1.1rem; font-weight:600; margin-top:0.5rem;" id="statusPH">-</div>
+                <div style="background:#f5f5f5; padding:10px; border-radius:10px; margin-top:1rem; font-size:0.9rem;" id="rekomendasiPH">-</div>
+            </div>
+        </div>
+
+        <!-- 3. CEK TIPE KULIT (UPGRADED) -->
+        <h3 style="border-left:4px solid var(--accent); padding-left:15px; margin:2rem 0 1rem;">Analisa Tipe Kulit</h3>
+        <div class="card">
+            <p style="margin-bottom:1rem;">Pilih tipe kulitmu untuk mendapat rekomendasi bahan (ingredients) yang cocok:</p>
+            <select id="skinType" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:10px;" onchange="cekKulit()">
+                <option value="">-- Pilih Tipe Kulit --</option>
+                <option value="berminyak">Berminyak (Oily)</option>
+                <option value="kering">Kering (Dry)</option>
+                <option value="normal">Normal</option>
+                <option value="sensitif">Sensitif</option>
+            </select>
+
+            <!-- Hasil Rekomendasi -->
+            <div id="skinResult" style="margin-top:1.5rem; display:none;">
+                <h4 style="text-align:center; margin-bottom:1rem; color:var(--accent-dark);">Rekomendasi Rutinitas</h4>
+                
+                <!-- Face Wash -->
+                <div class="product-card">
+                    <h5 style="margin:0; color:#444;">🧴 Face Wash</h5>
+                    <p style="font-size:0.85rem; margin:5px 0 0 0; color:#666;" id="rec-fw">-</p>
+                </div>
+                
+                <!-- Toner -->
+                <div class="product-card">
+                    <h5 style="margin:0; color:#444;">💧 Toner</h5>
+                    <p style="font-size:0.85rem; margin:5px 0 0 0; color:#666;" id="rec-toner">-</p>
+                </div>
+
+                <!-- Moisturizer -->
+                <div class="product-card">
+                    <h5 style="margin:0; color:#444;">🧈 Moisturizer</h5>
+                    <p style="font-size:0.85rem; margin:5px 0 0 0; color:#666;" id="rec-mois">-</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. KUIS -->
+        <h3 style="border-left:4px solid var(--accent); padding-left:15px; margin:2rem 0 1rem;">Kuis Pengetahuan</h3>
+        <div class="card">
+            <div id="quizBox">
+                <p style="font-size:0.9rem; color:#888;">Soal <span id="currQ">1</span>/3</p>
+                <h4 style="margin:1rem 0;" id="txtQuestion">Memuat soal...</h4>
+                <div id="optionsBox"></div>
+                <button class="btn-pink hidden" id="nextBtn" onclick="nextQ()">Lanjut</button>
+            </div>
+            <div id="resultBox" class="hidden" style="text-align:center;">
+                <p style="font-size:0.9rem; color:#888;">Hasil Akhir</p>
+                <h2 style="font-size:2.5rem; margin:0.5rem 0;" id="finalScore">0/3</h2>
+                <p style="font-size:1.2rem; font-weight:700; color:var(--accent);" id="finalTitle">-</p>
+                <button class="btn-pink" style="margin-top:1rem;" onclick="resetQuiz()">Ulangi Kuis</button>
+            </div>
+        </div>
+
+        <!-- 5. TIPS -->
+        <div class="card" style="background: linear-gradient(135deg, #fff, #E0F7FA);">
+            <h4 style="margin:0 0 0.5rem 0;">Tips Skincare Dasar</h4>
+            <ul style="list-style:none; font-size:0.9rem;">
+                <li style="margin-bottom:5px;">✨ Jangan sering cuci muka (2x sehari cukup).</li>
+                <li style="margin-bottom:5px;">✨ Gunakan sunscreen pagi hari (wajib!).</li>
+                <li style="margin-bottom:5px;">✨ Minum air putih minimal 8 gelas.</li>
+            </ul>
+        </div>
+
+    </main>
+
+    <footer style="text-align:center; padding:2rem 0; background:white; border-top:1px solid #eee;">
+        <p style="font-weight:700;">CARISSA BERLINDA RATNADEWANTI</p>
+        <p style="font-size:0.8rem; color:#888;">Absen 10 | Skincare Chemistry 2025</p>
+    </footer>
+
+    <script>
+        // ===== 1. ACCORDION MATERI =====
+        function toggleAccordion(index) {
+            const content = document.getElementById('acc-' + index);
+            // Close others
+            document.querySelectorAll('.accordion-content').forEach(c => {
+                if(c.id !== 'acc-' + index) c.classList.remove('active');
+            });
+            content.classList.toggle('active');
+        }
+
+        // ===== 2. KALKULATOR pH =====
+        function hitungPH() {
+            let input = document.getElementById('inputH').value;
+            if (!input || input <= 0) { alert("Masukkan nilai konsentrasi yang valid!"); return; }
+            
+            let H = parseFloat(input);
+            let pH = -Math.log10(H);
+            pH = Math.max(0, Math.min(14, pH));
+            
+            document.getElementById('outputPH').style.display = 'block';
+            document.getElementById('valPH').innerText = pH.toFixed(1);
+            
+            let status = "";
+            let recom = "";
+            
+            if (pH < 4) {
+                status = "⚠️ Terlalu Asam"; recom = "Bahaya! Berisiko iritasi kimia.";
+            } else if (pH >= 4 && pH <= 6) {
+                status = "😍 Ideal untuk Kulit"; recom = "Sangat aman! Sesuai pH alami kulit (5.5).";
+            } else if (pH == 7) {
+                status = "😬 Netral"; recom = "Boleh saja, tapi kurang optimal untuk wajah.";
+            } else {
+                status = "⚠️ Terlalu Basa"; recom = "Kurang baik, bisa bikin kulit kering.";
+            }
+            
+            document.getElementById('statusPH').innerText = status;
+            document.getElementById('rekomendasiPH').innerText = recom;
+        }
+
+        // ===== 3. CEK KULIT & REKOMENDASI BAHAN =====
+        const skinData = {
+            berminyak: {
+                fw: "Gunakan face wash dengan <strong>Salicylic Acid (BHA)</strong> atau <strong>Benzoyl Peroxide</strong>. Hindari minyak (oil-free).",
+                toner: "Pilih toner dengan <strong>Niacinamide</strong> atau <strong>Witch Hazel</strong> untuk kontrol minyak. Bisa gunakan eksfoliasi BHA.",
+                mois: "Pilih tekstur <strong>Gel</strong> atau <strong>Water-based</strong>. Cari bahan <strong>Hyaluronic Acid</strong> dan Niacinamide."
+            },
+            kering: {
+                fw: "Hindari sabun keras! Gunakan <strong>Cleansing Milk</strong> atau face wash dengan <strong>Hyaluronic Acid</strong> dan Glycerin.",
+                toner: "Gunakan toner hidrasi tanpa alkohol. Bahan: <strong>Ceramides</strong>, Hyaluronic Acid, Rose Water.",
+                mois: "Pilih tekstur <strong>Cream</strong> kental. Bahan wajib: <strong>Ceramides</strong>, Squalane, Shea Butter."
+            },
+            normal: {
+                fw: "Face wash dengan pH seimbang (5.5). Bahan lembut seperti <strong>Aloe Vera</strong> atau Green Tea.",
+                toner: "Toner hidrasi ringan untuk menjaga kelembapan.",
+                mois: "Lotion ringan yang menjaga hidrasi. Bahan: Peptides, Vitamin E."
+            },
+            sensitif: {
+                fw: "Gunakan face wash <strong>Hypoallergenic</strong> dan bebas pewangi. Bahan: <strong>Centella Asiatica</strong>.",
+                toner: "Hindari alkohol! Pilih toner yang menenangkan dengan <strong>Aloe Vera</strong> atau Chamomile.",
+                mois: "Cari <strong>Cica Cream</strong> atau pelembab dengan bahan aktif menenangkan. Hindari fragrance."
+            }
+        };
+
+        function cekKulit() {
+            let type = document.getElementById('skinType').value;
+            let box = document.getElementById('skinResult');
+
+            if(type == "") {
+                box.style.display = 'none';
+                return;
+            }
+
+            box.style.display = 'block';
+            let data = skinData[type];
+
+            document.getElementById('rec-fw').innerHTML = data.fw;
+            document.getElementById('rec-toner').innerHTML = data.toner;
+            document.getElementById('rec-mois').innerHTML = data.mois;
+        }
+
+        // ===== 4. KUIS =====
+        const quizData = [
+            { q: "Apa fungsi utama surfaktan dalam face wash?", opt: ["Melembabkan kulit", "Mengangkat kotoran (misel)", "Memutihkan kulit"], ans: 1 },
+            { q: "Moisturizer adalah contoh sistem koloid jenis?", opt: ["Sol", "Emulsi", "Busa"], ans: 1 },
+            { q: "pH alami kulit manusia (Acid Mantle) adalah...", opt: ["pH 7 (Netral)", "pH 9 (Basa)", "pH 5.5 (Asam Lemah)"], ans: 2 }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+
+        function loadQuiz() {
+            let data = quizData[currentQ];
+            document.getElementById('currQ').innerText = currentQ + 1;
+            document.getElementById('txtQuestion').innerText = data.q;
+            
+            let html = "";
+            data.opt.forEach((o, i) => {
+                html += `<button class="opt-btn" onclick="checkAns(${i})">${o}</button>`;
+            });
+            document.getElementById('optionsBox').innerHTML = html;
+            document.getElementById('nextBtn').classList.add('hidden');
+        }
+
+        function checkAns(idx) {
+            let correct = quizData[currentQ].ans;
+            let btns = document.querySelectorAll('.opt-btn');
+            
+            btns.forEach((b, i) => {
+                b.disabled = true;
+                if(i == correct) b.classList.add('correct');
+                if(i == idx && i != correct) b.classList.add('wrong');
+            });
+
+            if(idx == correct) score++;
+            document.getElementById('nextBtn').classList.remove('hidden');
+        }
+
+        function nextQ() {
+            currentQ++;
+            if(currentQ < quizData.length) { loadQuiz(); } else { showResult(); }
+        }
+
+        function showResult() {
+            document.getElementById('quizBox').classList.add('hidden');
+            document.getElementById('resultBox').classList.remove('hidden');
+            document.getElementById('finalScore').innerText = score + "/3";
+            
+            let title = "Beginner 😄";
+            if(score == 3) title = "Skincare Expert 😎✨";
+            else if(score == 2) title = "Skincare Enthusiast 👍";
+            
+            document.getElementById('finalTitle').innerText = title;
+        }
+
+        function resetQuiz() {
+            currentQ = 0; score = 0;
+            document.getElementById('quizBox').classList.remove('hidden');
+            document.getElementById('resultBox').classList.add('hidden');
+            loadQuiz();
+        }
+
+        // Init
+        loadQuiz();
+    </script>
+</body>
+  </html>
